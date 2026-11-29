@@ -141,16 +141,38 @@ Steps that required kle personally / a browser session — all done 2026-11-22:
    `src/lib/cloud.ts`. Close on the idea: private-by-default AI, cloud only
    when it earns its keep.
 
-### Devpost description (draft)
+### Devpost description (live on Devpost since 2026-11-29 14:52)
 
 > HybridNotes is a note summarizer that treats the cloud as a fallback, not a
-> default. Short notes are summarized by Gemini Nano inside Chrome — private,
-> offline, free. Long notes are handed to cloud Gemini Flash through Firebase
-> AI Logic, configured with InferenceMode.PREFER_ON_DEVICE so the SDK itself
-> also prefers the device. Every answer is labelled with the route that
-> produced it and why, turning hybrid inference from an implementation detail
-> into the product's visible promise: your words stay on your device unless
-> they genuinely need the cloud.
+> default. Paste a note and it summarizes it and extracts keywords — and shows
+> you exactly where the AI ran.
+>
+> Short notes are summarized on-device by Gemini Nano inside Chrome when the
+> browser has it: private, offline, free. Long notes, or a browser without a
+> local model, go to cloud Gemini (gemini-3.5-flash-lite) through Firebase AI
+> Logic, configured with InferenceMode.PREFER_ON_DEVICE so the SDK itself also
+> prefers the device and only falls back to the cloud. Every result carries a
+> visible badge — ON-DEVICE, CLOUD, or DEMO — plus a plain-language reason for
+> the route and how long it took. The routing itself is the demo.
+>
+> Honest note on the video: it was recorded in Firefox, which has no Gemini
+> Nano, so both notes in the video — the 923-character short one and the
+> 3,690-character long one — were summarized by real cloud Gemini, each with
+> its CLOUD badge, reason line, and timing. The on-device path is what you get
+> in a Nano-capable Chrome; the live demo below runs the same router, so try it
+> there.
+>
+> Architecture: a small router (src/lib/hybrid.ts) picks the route by input
+> length and model availability, with three paths — on-device via the Chrome
+> Prompt API (window.LanguageModel / Gemini Nano), cloud via Firebase AI Logic
+> (getGenerativeModel with HybridParams, mode PREFER_ON_DEVICE, inCloud
+> gemini-3.5-flash-lite), and a built-in extractive demo mode that needs no
+> setup at all.
+>
+> Try it live: https://kle518314.github.io/hybridnotes/ — no setup needed;
+> demo mode works immediately and the cloud route is configured. Source:
+> https://github.com/KLe518314/hybridnotes. Built with Vite + TypeScript and
+> Firebase AI Logic. Total cost so far: $0 (free tiers only).
 
 ## Project layout
 
