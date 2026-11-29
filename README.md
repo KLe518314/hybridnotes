@@ -3,6 +3,10 @@
 **Entry for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/)** (Google / Firebase, hosted on Devpost)
 $30,000 in cash prizes · Submissions close **Nov 30, 2026, 5:00 PM EST** · Category target: **Best Web/Chrome App ($3,000)** + Grand Prize pool
 
+**Live demo:** https://kle518314.github.io/hybridnotes/ — no setup needed; demo mode works immediately, cloud route configured.
+**Devpost submission:** https://devpost.com/software/hybridnotes-clzjpg (submitted 2026-11-22, editable until the deadline)
+**Demo video (1:41):** https://youtu.be/W9r14_t9yfk
+
 ## What it does
 
 Paste a long note — meeting minutes, an article, a transcript — and HybridNotes
@@ -41,8 +45,8 @@ and how long it took. The routing itself is the demo.
    │  (Chrome Prompt API, │   │   getGenerativeModel()   │   │  statistical keywords │
    │   Gemini Nano)       │   │   with HybridParams:     │   │  (pure local, offline)│
    │                      │   │   mode: PREFER_ON_DEVICE │   │                       │
-   │                      │   │   inCloud: gemini-2.5-   │   │                       │
-   │                      │   │   flash                  │   │                       │
+   │                      │   │   inCloud: gemini-3.5-   │   │                       │
+   │                      │   │   flash-lite             │   │                       │
    └──────────────────────┘   └──────────────────────────┘   └───────────────────────┘
 ```
 
@@ -97,8 +101,10 @@ npm run build      # tsc (strict) + production build → dist/
    a secret — access is governed by Firebase rules/App Check.)
 5. Optional but recommended for a public demo: **Build → App Check** → register
    the web app with reCAPTCHA v3, and enforce App Check for AI Logic.
-6. Rebuild/redeploy: `npm run build`, then host `dist/` anywhere static
-   (Firebase Hosting: `npx firebase-tools init hosting` → `npx firebase-tools deploy`).
+6. Rebuild/redeploy: `npm run build`, then host `dist/` anywhere static.
+   The live demo runs on GitHub Pages (push `dist/` to the `gh-pages`
+   branch); Firebase Hosting also works (`npx firebase-tools init hosting` →
+   `npx firebase-tools deploy`).
 
 ## Devpost submission checklist
 
@@ -109,24 +115,17 @@ Project materials (done in this repo):
 
 - [x] Working web app with real hybrid routing (on-device ⇄ cloud ⇄ demo)
 - [x] Public-repo-ready source, strict TypeScript, builds clean
-- [ ] Live demo URL (after Firebase Hosting deploy — see above)
-- [ ] Demo video, under 3 minutes (script below)
-- [ ] Devpost project description (draft below)
+- [x] Live demo URL: https://kle518314.github.io/hybridnotes/ (GitHub Pages, production build; demo mode needs no setup, cloud route configured)
+- [x] Demo video, under 3 minutes: https://youtu.be/W9r14_t9yfk (1:41, real cloud summaries)
+- [x] Devpost project description (submitted; see the live Devpost page)
 
-Steps that require kle personally / a browser session (cannot be automated):
+Steps that required kle personally / a browser session — all done 2026-11-22:
 
-- [ ] **Create a Devpost account** (or sign in) at devpost.com with kle's
-      identity and **Join** the #BuildHybridAI 2026 hackathon
-- [ ] **Create the Firebase project** (console steps above) and paste the real
-      config into `src/firebase-config.ts`
-- [ ] **Push this repo to a public GitHub repo** under kle's account
-      (KLe518314) — Devpost requires a public code link
-- [ ] **Record/upload the demo video** (YouTube/Vimeo link goes on the form)
-- [ ] **Fill and submit the Devpost project form** before the deadline and
-      double-check eligibility in the official rules on the hackathon page
-      (Devpost's standard country exclusions apply; mainland China is not on
-      Devpost's standard exclusion list, but confirm on the official rules
-      page at submission time)
+- [x] **Devpost account** created and **Joined** the #BuildHybridAI 2026 hackathon
+- [x] **Firebase project** created (`hybridnotes-2e09e`, free Spark plan) and the real config pasted into `src/firebase-config.ts`
+- [x] **Public GitHub repo** pushed under KLe518314: https://github.com/KLe518314/hybridnotes
+- [x] **Demo video** recorded and uploaded: https://youtu.be/W9r14_t9yfk
+- [x] **Devpost project form** filled and submitted: https://devpost.com/software/hybridnotes-clzjpg (editable until Nov 30, 2026, 5:00 PM EST)
 
 ### Demo video script (≈2 minutes)
 
@@ -169,8 +168,7 @@ src/
 
 ## Notes
 
-- Entry cost so far: **$0** (npm packages + free tiers only; nothing registered,
-  nothing submitted yet).
+- Entry cost so far: **$0** (npm packages + free tiers only). Submitted 2026-11-22: https://devpost.com/software/hybridnotes-clzjpg · Live demo: https://kle518314.github.io/hybridnotes/
 - Gemini model name in `cloud.ts` is `gemini-3.5-flash-lite` (Gemini 2.5 Flash
   was retired for new projects in Nov 2026; 3.5-flash-lite is its verified
   replacement on the Gemini Developer API); adjust to whatever the
